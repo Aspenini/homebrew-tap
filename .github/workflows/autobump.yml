@@ -17,8 +17,6 @@ jobs:
   bump:
     name: Bump outdated packages
     runs-on: macos-26
-    env:
-      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@841d750a0ed9262d3c3ca31f2173974696bc261a
@@ -27,9 +25,8 @@ jobs:
         uses: Homebrew/actions/git-user-config@841d750a0ed9262d3c3ca31f2173974696bc261a
 
       - name: Bump packages
-        if: env.HOMEBREW_TAP_TOKEN != ''
         uses: Homebrew/actions/bump-packages@841d750a0ed9262d3c3ca31f2173974696bc261a
         with:
-          token: ${{ env.HOMEBREW_TAP_TOKEN }}
+          token: ${{ github.token }}
           casks: Aspenini/tap/memory-pak
           fork: false

@@ -50,9 +50,8 @@ versions through `brew upgrade`.
 
 The `Bump packages` workflow checks supported packages for new versions daily
 and opens update pull requests through Homebrew's official `bump-packages`
-action. It requires a repository Actions secret named `HOMEBREW_TAP_TOKEN`
-containing a GitHub token with permission to write repository contents and pull
-requests.
+action. It authenticates with GitHub's temporary, repository-scoped
+`GITHUB_TOKEN`; no custom token or repository secret is required.
 
 ## Pull requests and bottles
 

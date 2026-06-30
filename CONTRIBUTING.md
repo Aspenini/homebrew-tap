@@ -48,6 +48,12 @@ the validation commands above. Do not reuse a checksum from a previous release.
 Users receive tap updates through `brew update` and install newer package
 versions through `brew upgrade`.
 
+The `Bump packages` workflow checks supported packages for new versions daily
+and opens update pull requests through Homebrew's official `bump-packages`
+action. It requires a repository Actions secret named `HOMEBREW_TAP_TOKEN`
+containing a GitHub token with permission to write repository contents and pull
+requests.
+
 ## Pull requests and bottles
 
 The `brew test-bot` workflow validates pull requests on macOS and Linux and

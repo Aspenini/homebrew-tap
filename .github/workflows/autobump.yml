@@ -1,0 +1,35 @@
+name: Bump packages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 7 * * *"
+
+concurrency:
+  group: autobump
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    name: Bump outdated packages
+    runs-on: macos-26
+    env:
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@841d750a0ed9262d3c3ca31f2173974696bc261a
+
+      - name: Set up git
+        uses: Homebrew/actions/git-user-config@841d750a0ed9262d3c3ca31f2173974696bc261a
+
+      - name: Bump packages
+        if: env.HOMEBREW_TAP_TOKEN != ''
+        uses: Homebrew/actions/bump-packages@841d750a0ed9262d3c3ca31f2173974696bc261a
+        with:
+          token: ${{ env.HOMEBREW_TAP_TOKEN }}
+          casks: Aspenini/tap/memory-pak
+          fork: false

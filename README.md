@@ -33,7 +33,9 @@ brew install --cask Aspenini/tap/<cask>
 
 ## Available packages
 
-No packages have been added yet.
+| Package | Type | Install |
+| --- | --- | --- |
+| [Memory Pak](https://github.com/Aspenini/Memory-Pak) | macOS application | `brew install --cask Aspenini/tap/memory-pak` |
 
 ## Maintainer documentation
 
